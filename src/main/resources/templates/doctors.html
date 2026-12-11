@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bác sĩ - HealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <a class="logo" th:href="@{/}">HealthCare</a>
+            <nav>
+                <a th:href="@{/}">Trang chủ</a>
+                <a th:href="@{/faculties}">Chuyên khoa</a>
+                <a th:href="@{/login}">Đăng nhập</a>
+                <a class="btn" th:href="@{/register}">Đăng ký</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="doctor-page">
+        <section class="faculty-heading">
+            <p class="subtitle">ĐỘI NGŨ Y BÁC SĨ</p>
+            <h1>
+                Bác sĩ -
+                <span th:text="${faculty.name}">Tên chuyên khoa</span>
+            </h1>
+            <p>Lựa chọn bác sĩ phù hợp để đặt lịch khám.</p>
+        </section>
+
+        <section class="container doctor-section">
+            <div class="doctor-grid">
+                <div class="doctor-card" th:each="doctor : ${doctors}">
+                    <div class="doctor-avatar">✚</div>
+
+                    <h2 th:text="${doctor.fullName}">Tên bác sĩ</h2>
+
+                    <p class="doctor-specialty"
+                       th:text="${faculty.name}">
+                        Chuyên khoa
+                    </p>
+
+                    <p>
+                        Email:
+                        <span th:text="${doctor.email}"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="empty-message" th:if="${#lists.isEmpty(doctors)}">
+                <h3>Chưa có bác sĩ trong chuyên khoa này</h3>
+                <p>Vui lòng quay lại sau nhé.</p>
+            </div>
+
+            <a class="back-link" th:href="@{/faculties}">
+                ← Quay lại danh sách chuyên khoa
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+    </footer>
+
+</body>
+</html>

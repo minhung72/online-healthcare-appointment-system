@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch Khám Bệnh</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <a class="logo" th:href="@{/}">HealthCare</a>
+
+			<nav>
+			    <a th:href="@{/}">Trang chủ</a>
+			    <a th:href="@{/faculties}">Chuyên khoa</a>
+
+			    <!-- Chưa đăng nhập -->
+			    <th:block th:if="${#authorization.expression('isAnonymous()')}">
+			        <a th:href="@{/login}">Đăng nhập</a>
+			        <a class="btn" th:href="@{/register}">Đăng ký</a>
+			    </th:block>
+
+			    <!-- Đã đăng nhập: Bệnh nhân -->
+			    <th:block th:if="${#authorization.expression('hasRole(''Patient'')')}">
+			        <a th:href="@{/my-appointments}">Lịch khám của tôi</a>
+			        <a th:href="@{/booking}">Đặt lịch khám</a>
+			        <a th:href="@{/account}">Tài khoản</a>
+			    </th:block>
+
+			    <!-- Đã đăng nhập: Bác sĩ -->
+			    <th:block th:if="${#authorization.expression('hasRole(''Doctor'')')}">
+			        <a th:href="@{/doctor/appointments}">Lịch khám bệnh nhân</a>
+			        <a th:href="@{/account}">Tài khoản</a>
+			    </th:block>
+
+			    <!-- Đã đăng nhập: Admin -->
+			    <th:block th:if="${#authorization.expression('hasRole(''Admin'')')}">
+			        <a th:href="@{/account}">Tài khoản</a>
+			    </th:block>
+
+			    <!-- Đăng xuất -->
+			    <form th:if="${#authorization.expression('isAuthenticated()')}"
+			          th:action="@{/logout}" method="post"
+			          style="display: inline;">
+			        <button type="submit" class="btn">Đăng xuất</button>
+			    </form>
+			</nav>
+        </div>
+    </header>
+
+	<main>
+
+	    <!-- TRANG CHỦ KHI CHƯA ĐĂNG NHẬP -->
+	    <th:block th:if="${roleName == null}">
+	        <section class="hero">
+	            <div class="container hero-content">
+	                <p class="subtitle">CHĂM SÓC SỨC KHỎE CỦA BẠN</p>
+
+	                <h1>Đặt lịch khám bệnh<br>nhanh chóng, tiện lợi</h1>
+
+	                <p>
+	                    Tìm bác sĩ theo chuyên khoa và chủ động
+	                    lựa chọn ngày khám phù hợp với bạn.
+	                </p>
+
+	                <a class="btn" th:href="@{/faculties}">
+	                    Tìm bác sĩ ngay
+	                </a>
+	            </div>
+	        </section>
+
+	        <section class="features container">
+	            <h2>Dịch vụ của chúng tôi</h2>
+
+	            <div class="feature-list">
+	                <div class="feature-card">
+	                    <h3>Tìm chuyên khoa</h3>
+	                    <p>Khám phá các khoa và tìm bác sĩ phù hợp.</p>
+	                </div>
+
+	                <div class="feature-card">
+	                    <h3>Đặt lịch trực tuyến</h3>
+	                    <p>Chọn ngày và giờ khám thuận tiện.</p>
+	                </div>
+
+	                <div class="feature-card">
+	                    <h3>Quản lý lịch khám</h3>
+	                    <p>Theo dõi lịch sử các cuộc hẹn của bạn.</p>
+	                </div>
+	            </div>
+	        </section>
+	    </th:block>
+
+	    <!-- TRANG CHỦ BỆNH NHÂN -->
+	    <th:block th:if="${roleName == 'Patient'}">
+	        <section class="hero">
+	            <div class="container hero-content">
+	                <p class="subtitle">KHÔNG NGỪNG CHĂM SÓC SỨC KHỎE</p>
+
+	                <h1 th:text="${'Xin chào, ' + currentAccount.fullName + '!'}">
+	                    Xin chào, bệnh nhân!
+	                </h1>
+
+	                <p>
+	                    Chủ động đặt lịch và theo dõi lịch khám
+	                    của bạn ngay tại đây.
+	                </p>
+
+	                <a class="btn" th:href="@{/booking}">
+	                    Đặt lịch khám ngay
+	                </a>
+	            </div>
+	        </section>
+
+	        <section class="features container">
+	            <h2>Tiện ích dành cho bạn</h2>
+
+	            <div class="feature-list">
+	                <div class="feature-card">
+	                    <h3>Tìm bác sĩ</h3>
+	                    <p>Chọn chuyên khoa và tìm bác sĩ phù hợp.</p>
+	                    <a th:href="@{/faculties}" class="btn">Xem chuyên khoa</a>
+	                </div>
+
+	                <div class="feature-card">
+	                    <h3>Đặt lịch khám</h3>
+	                    <p>Chủ động chọn ngày và giờ khám thuận tiện.</p>
+	                    <a th:href="@{/booking}" class="btn">Đặt lịch ngay</a>
+	                </div>
+
+	                <div class="feature-card">
+	                    <h3>Lịch khám của tôi</h3>
+	                    <p>Xem lại các lịch khám đã đặt.</p>
+	                    <a th:href="@{/my-appointments}" class="btn">Xem lịch khám</a>
+	                </div>
+	            </div>
+	        </section>
+	    </th:block>
+
+	    <!-- TRANG CHỦ BÁC SĨ -->
+	    <th:block th:if="${roleName == 'Doctor'}">
+	        <section class="hero">
+	            <div class="container hero-content">
+	                <p class="subtitle">CỔNG THÔNG TIN BÁC SĨ</p>
+
+	                <h1 th:text="${'Xin chào bác sĩ ' + currentAccount.fullName + '!'}">
+	                    Xin chào bác sĩ!
+	                </h1>
+
+	                <p>
+	                    Theo dõi lịch hẹn và quản lý thông tin
+	                    các buổi khám của bệnh nhân.
+	                </p>
+
+	                <a class="btn" th:href="@{/doctor/appointments}">
+	                    Xem lịch khám bệnh nhân
+	                </a>
+	            </div>
+	        </section>
+
+	        <section class="features container">
+	            <h2>Công việc của bác sĩ</h2>
+
+	            <div class="feature-list">
+	                <div class="feature-card">
+	                    <h3>Lịch khám bệnh nhân</h3>
+	                    <p>Xem danh sách bệnh nhân đã đặt lịch với bạn.</p>
+	                    <a th:href="@{/doctor/appointments}" class="btn">Xem lịch khám</a>
+	                </div>
+
+	                <div class="feature-card">
+	                    <h3>Lọc lịch khám</h3>
+	                    <p>Tìm lịch hẹn theo khoảng thời gian.</p>
+	                    <a th:href="@{/doctor/appointments}" class="btn">Lọc lịch khám</a>
+	                </div>
+
+	                <div class="feature-card">
+	                    <h3>Thông tin cá nhân</h3>
+	                    <p>Xem và cập nhật thông tin tài khoản.</p>
+	                    <a th:href="@{/account}" class="btn">Quản lý tài khoản</a>
+	                </div>
+	            </div>
+	        </section>
+	    </th:block>
+
+	    <!-- TRANG CHỦ ADMIN -->
+	    <th:block th:if="${roleName == 'Admin'}">
+	        <section class="hero">
+	            <div class="container hero-content">
+	                <p class="subtitle">HỆ THỐNG QUẢN LÝ Y TẾ</p>
+
+	                <h1>Xin chào quản trị viên!</h1>
+
+	                <p>
+	                    Quản lý tài khoản và theo dõi hoạt động
+	                    của hệ thống đặt lịch khám bệnh.
+	                </p>
+	            </div>
+	        </section>
+
+	        <section class="features container">
+	            <h2>Khu vực quản trị</h2>
+
+	            <div class="feature-list">
+	                <div class="feature-card">
+						<h3>Quản lý chuyên khoa</h3>
+						    <p>Quản lý danh sách chuyên khoa.</p>
+						    <a th:href="@{/admin/faculties}" class="btn">
+						        Xem danh sách chuyên khoa
+						    </a>
+	                </div>
+
+	                <div class="feature-card">
+						<h3>Quản lý tài khoản</h3>
+						    <p>Kiểm tra và quản lý thông tin tài khoản.</p>
+						    <a th:href="@{/admin/accounts}" class="btn">
+						        Xem danh sách tài khoản
+						    </a>
+	                </div>
+					
+
+					<div class="feature-card">
+					    <h3>Quản lý bệnh nhân</h3>
+					    <p>Xem danh sách bệnh nhân và theo dõi lịch sử khám.</p>
+					    <a th:href="@{/admin/patients}" class="btn">
+					        Xem danh sách bệnh nhân
+					    </a>
+					</div>
+
+
+	                <div class="feature-card">
+						<h3>Quản lý lịch khám</h3>
+						    <p>Theo dõi các hoạt động đặt lịch khám.</p>
+						    <a th:href="@{/admin/appointments}" class="btn">
+						        Xem danh sách lịch khám
+						    </a>
+	                </div>
+	            </div>
+	        </section>
+	    </th:block>
+
+	</main>
+
+    <footer class="footer">
+        <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+    </footer>
+
+</body>
+</html>

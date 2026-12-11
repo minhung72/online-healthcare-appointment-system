@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin tài khoản</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <section class="doctor-section">
+        <div class="account-card">
+			<h1>Chỉnh sửa thông tin tài khoản</h1>
+
+			<p th:if="${param.updated}" style="color: green;">
+			    Cập nhật thông tin thành công!
+			</p>
+			<p th:if="${param.bookingSuccess}" style="color: green;">
+			    Đặt lịch khám thành công!
+			</p>
+
+			<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+			<form th:action="@{/account}" method="post">
+
+			    <label>Họ và tên:</label>
+			    <input type="text" name="fullName"
+			           th:value="${account.fullName}" required>
+
+			    <br><br>
+
+			    <label>Email:</label>
+			    <input type="email" th:value="${account.email}" readonly>
+
+			    <br><br>
+
+			    <label>Ngày sinh:</label>
+			    <input type="date" name="dob" th:value="${account.dob}">
+
+			    <br><br>
+
+				
+				<label>Vai trò:</label>
+				<span th:text="${account.role.name}"></span>
+
+				<br><br>
+
+				<div th:if="${account.role.name == 'Doctor'}">
+				    <label>Khoa:</label>
+				    <span th:text="${account.faculty != null
+				        ? account.faculty.name
+				        : 'Chưa phân công'}"></span>
+				</div>
+				
+
+			    <button type="submit">Lưu thay đổi</button>
+
+			</form>
+			
+			<br>
+			<hr>
+
+			<h2>Đổi mật khẩu</h2>
+
+			<p th:if="${param.passwordUpdated}" style="color: green;">
+			    Đổi mật khẩu thành công!
+			</p>
+
+			<p th:if="${passwordError}"
+			   th:text="${passwordError}"
+			   style="color: red;"></p>
+
+			<form th:action="@{/account/change-password}" method="post">
+
+			    <label for="currentPassword">Mật khẩu hiện tại:</label>
+			    <input type="password" id="currentPassword"
+			           name="currentPassword" required autocomplete="current-password">
+
+			    <br><br>
+
+			    <label for="newPassword">Mật khẩu mới:</label>
+			    <input type="password" id="newPassword"
+			           name="newPassword" required minlength="6" maxlength="72"
+			           autocomplete="new-password">
+
+			    <br><br>
+
+			    <label for="confirmPassword">Xác nhận mật khẩu mới:</label>
+			    <input type="password" id="confirmPassword"
+			           name="confirmPassword" required minlength="6" maxlength="72"
+			           autocomplete="new-password">
+
+			    <br><br>
+
+			    <button type="submit">Đổi mật khẩu</button>
+			</form>
+
+
+			<br>
+			<a th:href="@{/}">Quay về trang chủ</a>
+        </div>
+    </section>
+
+</body>
+</html>

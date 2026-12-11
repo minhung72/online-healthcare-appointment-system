@@ -1,0 +1,71 @@
+```html
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch khám của bệnh nhân</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{layout :: header}"></div>
+
+<section class="doctor-appointments-section">
+    <div class="doctor-appointments-card">
+        <h1>Lịch khám của bệnh nhân</h1>
+
+        <form th:action="@{/doctor/appointments}" method="get"
+              class="appointment-filter">
+            <div>
+                <label for="startDate">Từ ngày</label>
+                <input type="date" id="startDate" name="startDate"
+                       th:value="${startDate}">
+            </div>
+
+            <div>
+                <label for="endDate">Đến ngày</label>
+                <input type="date" id="endDate" name="endDate"
+                       th:value="${endDate}">
+            </div>
+
+            <button type="submit">Lọc lịch khám</button>
+            <a th:href="@{/doctor/appointments}" class="filter-reset">
+                Xóa bộ lọc
+            </a>
+        </form>
+
+        <p th:if="${error}" th:text="${error}" class="filter-error"></p>
+
+        <p th:if="${#lists.isEmpty(appointments)}" class="empty-message">
+            Không có lịch khám trong khoảng thời gian này.
+        </p>
+
+        <div class="table-wrapper"
+             th:unless="${#lists.isEmpty(appointments)}">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Bệnh nhân</th>
+                        <th>Ngày khám</th>
+                        <th>Giờ khám</th>
+                        <th>Nội dung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.patient.fullName}"></td>
+                        <td th:text="${#temporals.format(appointment.date, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${#temporals.format(appointment.time, 'HH:mm')}"></td>
+                        <td th:text="${appointment.content}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

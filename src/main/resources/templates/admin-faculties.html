@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý chuyên khoa - HealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a class="logo" th:href="@{/}">HealthCare</a>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/admin/accounts}">Quản lý tài khoản</a>
+            <a th:href="@{/admin/faculties}">Quản lý chuyên khoa</a>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="admin-accounts-section">
+    <div class="admin-accounts-card">
+        <h1>Quản lý chuyên khoa</h1>
+        <p>Danh sách các chuyên khoa trong hệ thống HealthCare.</p>
+		<p th:if="${successMessage}"
+		   th:text="${successMessage}"
+		   style="color:green;"></p>
+
+		<p th:if="${errorMessage}"
+		   th:text="${errorMessage}"
+		   style="color:#d93025;"></p>
+
+        <a th:href="@{/admin/faculties/create}" class="btn">
+            + Thêm chuyên khoa
+        </a>
+
+        <div class="table-wrapper" style="margin-top:25px;">
+            <table class="appointments-table">
+
+				<thead>
+				    <tr>
+				        <th>ID</th>
+				        <th>Tên chuyên khoa</th>
+				        <th>Thao tác</th>
+				    </tr>
+				</thead>
+
+				<tbody>
+				    <tr th:each="faculty : ${faculties}">
+				        <td th:text="${faculty.id}"></td>
+				        <td th:text="${faculty.name}"></td>
+				        <td>
+				            <a th:href="@{/admin/faculties/edit/{id}(id=${faculty.id})}"
+				               class="btn">Sửa</a>
+
+				            <form th:action="@{/admin/faculties/delete/{id}(id=${faculty.id})}"
+				                  method="post" style="display:inline">
+				                <input type="hidden"
+				                       th:name="${_csrf.parameterName}"
+				                       th:value="${_csrf.token}">
+				                <button type="submit" class="btn"
+				                        onclick="return confirm('Cậu có chắc muốn xóa chuyên khoa này không?')">
+				                    Xóa
+				                </button>
+				            </form>
+				        </td>
+				    </tr>
+				</tbody>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(faculties)}">
+            Chưa có chuyên khoa nào.
+        </p>
+
+        <a th:href="@{/}" class="back-link">Quay về trang chủ</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+</footer>
+
+</body>
+</html>

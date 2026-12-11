@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt lịch khám</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <section class="doctor-section">
+        <div class="container">
+            <h1>Đặt lịch khám</h1>
+
+            <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+			<form th:action="@{/booking}" method="post">
+			    <input type="hidden"
+			           th:name="${_csrf.parameterName}"
+			           th:value="${_csrf.token}">
+
+                <label>Chuyên khoa:</label>
+                <select id="facultySelect" required>
+                    <option value="">-- Chọn chuyên khoa --</option>
+                    <option th:each="faculty : ${faculties}"
+                            th:value="${faculty.id}"
+                            th:text="${faculty.name}">
+                    </option>
+                </select>
+
+                <br><br>
+
+                <label>Bác sĩ:</label>
+                <select name="doctorId" id="doctorSelect" required>
+                    <option value="">-- Chọn bác sĩ --</option>
+                </select>
+
+                <br><br>
+
+                <label>Ngày khám:</label>
+                <input type="date" name="date"
+                       th:min="${T(java.time.LocalDate).now()}"
+                       required>
+
+                <br><br>
+
+                <label>Giờ khám:</label>
+                <input type="time" name="time" required>
+
+                <br><br>
+
+                <label>Nội dung khám:</label>
+                <textarea name="content" rows="4"
+                          placeholder="Mô tả tình trạng hoặc lý do khám"
+                          required></textarea>
+
+                <br><br>
+
+                <button type="submit">Xác nhận đặt lịch</button>
+            </form>
+
+            <br>
+            <a th:href="@{/}">Quay về trang chủ</a>
+        </div>
+    </section>
+
+    <script>
+        const facultySelect = document.getElementById('facultySelect');
+        const doctorSelect = document.getElementById('doctorSelect');
+
+        facultySelect.addEventListener('change', async function () {
+            doctorSelect.innerHTML =
+                '<option value="">-- Chọn bác sĩ --</option>';
+
+            if (!this.value) return;
+
+            const response = await fetch('/api/doctors?facultyId=' + this.value);
+            const doctors = await response.json();
+
+            doctors.forEach(function (doctor) {
+                const option = document.createElement('option');
+                option.value = doctor.id;
+                option.textContent = doctor.fullName;
+                doctorSelect.appendChild(option);
+            });
+        });
+    </script>
+</body>
+</html>

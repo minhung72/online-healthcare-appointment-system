@@ -1,0 +1,102 @@
+```html
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý tài khoản</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a class="logo" th:href="@{/}">HealthCare</a>
+
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/admin/accounts}">Quản lý tài khoản</a>
+			<a th:href="@{/admin/patients}">Quản lý bệnh nhân</a>
+            <a th:href="@{/account}">Tài khoản</a>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="admin-accounts-section">
+    <div class="admin-accounts-card">
+
+		<p th:if="${successMessage}"
+		   th:text="${successMessage}"
+		   style="color: green;"></p>
+
+		<p th:if="${errorMessage}"
+		   th:text="${errorMessage}"
+		   style="color: red;"></p>
+		<h1>Quản lý tài khoản</h1>
+		<p>Danh sách tài khoản trong hệ thống HealthCare.</p>
+
+		<a th:href="@{/admin/doctors/create}" class="btn">
+		    + Thêm bác sĩ
+		</a>
+
+        <div class="table-wrapper">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Họ và tên</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Chuyên khoa</th>
+						<th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="account : ${accounts}">
+                        <td th:text="${account.id}"></td>
+                        <td th:text="${account.fullName}"></td>
+                        <td th:text="${account.email}"></td>
+                        <td th:text="${account.role.name}"></td>
+                        <td th:text="${account.faculty != null
+                            ? account.faculty.name : 'Không áp dụng'}"></td>
+							<td th:if="${account.role != null and account.role.name == 'Doctor'}">
+							    <a th:href="@{/admin/doctors/edit/{id}(id=${account.id})}"
+							       class="btn">Sửa</a>
+								   
+							  	<a th:href="@{/admin/doctors/{id}/appointments(id=${account.id})}"
+								      class="btn">Xem lịch khám</a>
+
+							    <form th:action="@{/admin/doctors/delete/{id}(id=${account.id})}"
+							          method="post"
+							          style="display:inline"
+							          onsubmit="return confirm('Cậu có chắc muốn xóa bác sĩ này không?');">
+							        <input type="hidden"
+							               th:name="${_csrf.parameterName}"
+							               th:value="${_csrf.token}">
+							        <button type="submit" class="btn">Xóa</button>
+							    </form>
+							</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(accounts)}" class="empty-message">
+            Chưa có tài khoản nào.
+        </p>
+
+        <a th:href="@{/}" class="back-link">Quay về trang chủ</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+</footer>
+
+</body>
+</html>
+```

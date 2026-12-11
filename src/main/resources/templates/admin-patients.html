@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý bệnh nhân - HealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container nav">
+        <a class="logo" th:href="@{/}">HealthCare</a>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/admin/accounts}">Quản lý tài khoản</a>
+            <a th:href="@{/admin/patients}">Quản lý bệnh nhân</a>
+            <a th:href="@{/admin/appointments}">Quản lý lịch khám</a>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="admin-accounts-section">
+    <div class="admin-accounts-card">
+        <h1>Danh sách bệnh nhân</h1>
+        <p>Danh sách tài khoản có vai trò bệnh nhân trong hệ thống.</p>
+
+        <p th:if="${successMessage}"
+           th:text="${successMessage}" style="color: green;"></p>
+        <p th:if="${errorMessage}"
+           th:text="${errorMessage}" style="color: red;"></p>
+
+        <div class="table-wrapper">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Mã bệnh nhân</th>
+                        <th>Họ và tên</th>
+                        <th>Email</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="patient : ${patients}">
+                        <td th:text="${patient.id}"></td>
+                        <td th:text="${patient.fullName}"></td>
+                        <td th:text="${patient.email}"></td>
+                        <td>
+                            <a th:href="@{/admin/patients/{id}/appointments(id=${patient.id})}"
+                               class="btn">Xem lịch sử</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(patients)}">
+            Hiện chưa có bệnh nhân nào.
+        </p>
+
+        <a th:href="@{/}" class="back-link">Quay về trang chủ</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+</footer>
+</body>
+</html>

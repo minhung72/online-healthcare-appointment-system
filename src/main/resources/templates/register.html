@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản - HealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">HealthCare</a>
+        </div>
+    </header>
+
+    <main class="container register-page">
+        <div class="register-card">
+            <h1>Đăng ký tài khoản</h1>
+            <p>Tạo tài khoản để đặt lịch khám bệnh trực tuyến.</p>
+
+            <div class="error-message" th:if="${error}" th:text="${error}"></div>
+
+            <form th:action="@{/register}" th:object="${account}" method="post">
+
+                <label for="fullName">Họ và tên</label>
+                <input type="text" id="fullName" th:field="*{fullName}"
+                       placeholder="Nhập họ và tên" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" th:field="*{email}"
+                       placeholder="Nhập email" required>
+
+                <label for="dob">Ngày sinh</label>
+                <input type="date" id="dob" th:field="*{dob}">
+
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" th:field="*{password}"
+                       placeholder="Ít nhất 6 ký tự" minlength="6" required>
+
+                <label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input type="password" id="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="Nhập lại mật khẩu" required>
+
+                <button type="submit" class="register-button">Đăng ký</button>
+            </form>
+
+            <p class="register-login">
+                Đã có tài khoản?
+                <a th:href="@{/login}">Đăng nhập</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+    </footer>
+
+</body>
+</html>

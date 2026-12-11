@@ -1,0 +1,51 @@
+```html
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch khám của tôi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{layout :: header}"></div>
+
+<section class="my-appointments-section">
+    <div class="my-appointments-card">
+        <h1>Lịch khám của tôi</h1>
+
+        <p th:if="${#lists.isEmpty(appointments)}" class="empty-message">
+            Cậu chưa có lịch khám nào.
+        </p>
+
+        <div class="table-wrapper" th:unless="${#lists.isEmpty(appointments)}">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Bác sĩ</th>
+                        <th>Ngày khám</th>
+                        <th>Giờ khám</th>
+                        <th>Nội dung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.doctor.fullName}"></td>
+                        <td th:text="${#temporals.format(appointment.date, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${#temporals.format(appointment.time, 'HH:mm')}"></td>
+                        <td th:text="${appointment.content}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a th:href="@{/booking}" class="back-link">+ Đặt lịch khám mới</a>
+    </div>
+</section>
+
+<div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>
+```

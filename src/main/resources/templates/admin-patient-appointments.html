@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử khám bệnh nhân - HealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container nav">
+        <a class="logo" th:href="@{/}">HealthCare</a>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/admin/accounts}">Quản lý tài khoản</a>
+            <a th:href="@{/admin/patients}">Quản lý bệnh nhân</a>
+            <a th:href="@{/admin/appointments}">Quản lý lịch khám</a>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn">Đăng xuất</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="admin-accounts-section">
+    <div class="admin-accounts-card">
+        <h1>Lịch sử khám bệnh</h1>
+
+        <p>
+            Mã bệnh nhân:
+            <strong th:text="${patient.id}"></strong>
+        </p>
+        <p>
+            Họ và tên:
+            <strong th:text="${patient.fullName}"></strong>
+        </p>
+        <p>
+            Email:
+            <strong th:text="${patient.email}"></strong>
+        </p>
+
+        <p th:if="${errorMessage}"
+           th:text="${errorMessage}" style="color: red;"></p>
+
+        <form th:action="@{/admin/patients/{id}/appointments(id=${patient.id})}"
+              method="get">
+
+            <label for="startDate">Từ ngày:</label>
+            <input type="date" id="startDate" name="startDate"
+                   th:value="${startDate}" required>
+
+            <label for="endDate">Đến ngày:</label>
+            <input type="date" id="endDate" name="endDate"
+                   th:value="${endDate}" required>
+
+            <button type="submit" class="btn">Tìm kiếm</button>
+
+            <a th:href="@{/admin/patients/{id}/appointments(id=${patient.id})}"
+               class="back-link">Xem toàn bộ lịch sử</a>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Mã lịch</th>
+                        <th>Bác sĩ</th>
+                        <th>Chuyên khoa</th>
+                        <th>Ngày khám</th>
+                        <th>Giờ khám</th>
+                        <th>Nội dung khám</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.id}"></td>
+                        <td th:text="${appointment.doctor.fullName}"></td>
+                        <td th:text="${appointment.doctor.faculty != null
+                            ? appointment.doctor.faculty.name
+                            : 'Chưa phân công'}"></td>
+                        <td th:text="${appointment.date}"></td>
+                        <td th:text="${appointment.time}"></td>
+                        <td th:text="${appointment.content != null
+                            ? appointment.content
+                            : 'Không có'}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(appointments)}">
+            Không tìm thấy lịch khám nào trong khoảng thời gian đã chọn.
+        </p>
+
+        <a th:href="@{/admin/patients}" class="back-link">
+            Quay lại danh sách bệnh nhân
+        </a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 HealthCare - Hệ thống đặt lịch khám bệnh</p>
+</footer>
+</body>
+</html>
